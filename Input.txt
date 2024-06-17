@@ -1,0 +1,14 @@
+numberOfEvents 100000
+NeutronEnergy 65
+DetectorType Bar
+LengthX X cm
+LengthY X cm
+LengthZ X cm
+DistanceFromTheSource X cm
+ResolutionA 0.15
+ResolutionB 0.15
+ResolutionC 0.02
+PSDoption 1
+HighNmodel INCL
+SwitchMin 80 MeV
+SwitchMax 110 MeV
