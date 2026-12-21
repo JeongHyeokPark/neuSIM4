@@ -4,7 +4,6 @@
 #include "G4ParticleDefinition.hh"
 #include "G4ProcessManager.hh"
 
-#include "G4EmProcessOptions.hh"
 #include "G4ProductionCutsTable.hh"
 #include "G4FastSimulationManagerProcess.hh"
 #include "G4Region.hh"
@@ -68,9 +67,8 @@
 #include "G4BGGPionElasticXS.hh"
 #include "G4BGGPionInelasticXS.hh"
 #include "G4ParticleHPThermalScatteringData.hh"
-#include "G4PionPlusInelasticProcess.hh"
-#include "G4PionMinusInelasticProcess.hh"
-#include "G4PiNuclearCrossSection.hh"
+//#include "G4PionPlusInelasticProcess.hh"
+//#include "G4PionMinusInelasticProcess.hh"
 #include "G4ChipsPionPlusElasticXS.hh"
 #include "G4ChipsPionPlusInelasticXS.hh"
 #include "G4ChipsPionMinusElasticXS.hh"
@@ -80,11 +78,7 @@
 #include "G4CrossSectionDataSetRegistry.hh"
 
 #include "G4HadronElasticProcess.hh"
-#include "G4IonInelasticProcess.hh"
-#include "G4NeutronInelasticProcess.hh"
-#include "G4HadronFissionProcess.hh"
-#include "G4HadronCaptureProcess.hh"
-#include "G4NeutronInelasticCrossSection.hh"
+#include "G4HadronInelasticProcess.hh"
 #include "G4ParticleHPElasticData.hh"
 #include "G4ParticleHPInelasticData.hh"
 #include "G4ComponentGGNuclNuclXsc.hh"
@@ -478,7 +472,7 @@ void PhysicsList::ConstructProcess()
 
       // (re) create process: inelastic
       //
-      G4NeutronInelasticProcess* process2 = new G4NeutronInelasticProcess();
+      G4HadronInelasticProcess* process2 = new G4HadronInelasticProcess("neutronInelastic", particle);
       KSCINModelInelastic* model2 = new KSCINModelInelastic( particle, fSwitchPSD );
       model2->SetMinEnergy(0*MeV);
       model2->SetMaxEnergy(fSwitchMaxEnergy*MeV);
@@ -510,6 +504,7 @@ void PhysicsList::ConstructProcess()
       pmanager->AddDiscreteProcess(hadElProcess);
 
 
+      /*
       G4PionPlusInelasticProcess* PiP = new G4PionPlusInelasticProcess("PionPlusInelastic");
       NxQMDReaction* theQMD = new NxQMDReaction();
       theQMD->SetMinEnergy(150*MeV);
@@ -518,6 +513,7 @@ void PhysicsList::ConstructProcess()
       PiP->AddDataSet(PiPInelasticXS);
 
       pmanager->AddDiscreteProcess(PiP);
+      */
     }
     if (particleName == "pi-")
     {
@@ -528,6 +524,7 @@ void PhysicsList::ConstructProcess()
       hadElProcess->AddDataSet(PiMElasticXS);
       pmanager->AddDiscreteProcess(hadElProcess);
 
+      /*
       G4PionMinusInelasticProcess* PiM = new G4PionMinusInelasticProcess("PionMinusInelastic");
       NxQMDReaction* theQMD = new NxQMDReaction();
       theQMD->SetMinEnergy(150*MeV);
@@ -536,6 +533,7 @@ void PhysicsList::ConstructProcess()
       PiM->AddDataSet(PiMInelasticXS);
 
       pmanager->AddDiscreteProcess(PiM);
+      */
     }
 
   }
@@ -550,7 +548,6 @@ void PhysicsList::ConstructOp()
   fCerenkovProcess->SetMaxBetaChangePerStep(10.0);
   fCerenkovProcess->SetTrackSecondariesFirst(true);
   fScintillationProcess = new G4Scintillation("Scintillation");
-  fScintillationProcess->SetScintillationYieldFactor(1.);
   fScintillationProcess->SetTrackSecondariesFirst(true);
   fAbsorptionProcess = new G4OpAbsorption();
   fRayleighScatteringProcess = new G4OpRayleigh();

@@ -4,7 +4,7 @@
 #include "G4UserRunAction.hh"
 #include "G4Run.hh"
 #include "globals.hh"
-#include "g4root.hh"
+#include "G4AnalysisManager.hh"
 
 class RunAction : public G4UserRunAction
 {

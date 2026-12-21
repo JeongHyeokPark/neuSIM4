@@ -5,7 +5,7 @@
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"
 #include "globals.hh"
-#include "g4root.hh"
+#include "G4AnalysisManager.hh"
 
 #include "EventAction.hh"
 

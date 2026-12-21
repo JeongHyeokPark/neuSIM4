@@ -6,7 +6,7 @@
 #include "G4UserEventAction.hh"
 #include "G4ThreeVector.hh"
 #include "globals.hh"
-#include "g4root.hh"
+#include "G4AnalysisManager.hh"
 
 class G4Event;
 

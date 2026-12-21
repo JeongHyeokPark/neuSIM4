@@ -27,7 +27,6 @@ NxQMDReaction::NxQMDReaction()
   //090331
   shenXS = new G4IonsShenCrossSection();
   //genspaXS = new G4GeneralSpaceNNCrossSection();
-  piNucXS = (G4PiNuclearCrossSection*)G4CrossSectionDataSetRegistry::Instance()->GetCrossSectionDataSet(G4PiNuclearCrossSection::Default_Name());
   meanField = new NxQMDMeanField();
   collision = new NxQMDCollision();
 

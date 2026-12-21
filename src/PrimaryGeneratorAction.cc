@@ -12,8 +12,6 @@
 #include "G4SystemOfUnits.hh"
 #include "Randomize.hh"
 
-#include "g4root.hh"
-
 using namespace CLHEP;
 
 PrimaryGeneratorAction::PrimaryGeneratorAction(G4double Energy)
@@ -47,6 +45,7 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   z = 1.;
 
   G4double KinEnergy = (fEnergy + 2*(1.-2.*G4UniformRand()) );
+  KinEnergy = fEnergy;
 
   fParticleGun -> SetParticleMomentumDirection( G4ThreeVector(x,y,z) );
   fParticleGun -> SetParticleEnergy( KinEnergy );

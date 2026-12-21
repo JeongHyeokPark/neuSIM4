@@ -6,8 +6,6 @@
 #include "G4PhysicalConstants.hh"
 #include "G4DataInterpolation.hh"
 
-#include "g4root.hh"
-
 using namespace CLHEP;
 EventAction::EventAction( G4double resolutionA, G4double resolutionB, G4double resolutionC )
 {

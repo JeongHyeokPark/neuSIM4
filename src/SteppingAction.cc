@@ -8,6 +8,8 @@
 #include "G4HadronicProcess.hh"
 #include "G4DataInterpolation.hh"
 
+#include "G4Exp.hh"
+
 SteppingAction::SteppingAction(G4bool PSDOption)
   : G4UserSteppingAction()
 {
